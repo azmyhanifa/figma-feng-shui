@@ -5,7 +5,7 @@ set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 SRC="$(ls -d /root/.claude/skills/synced/*/figma-feng-shui 2>/dev/null | head -1 || true)"
 if [ -z "$SRC" ]; then echo "Skill cache not found"; exit 1; fi
-rsync -a --delete "$SRC/" "$REPO/skills/figma-feng-shui/"
+rm -rf "$REPO/skills/figma-feng-shui" && mkdir -p "$REPO/skills" && cp -r "$SRC" "$REPO/skills/figma-feng-shui"
 cd "$REPO"
 if git diff --quiet && [ -z "$(git status --porcelain)" ]; then echo "No changes"; exit 0; fi
 git add -A
