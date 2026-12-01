@@ -1,0 +1,11 @@
+{
+  "name": "figma-feng-shui",
+  "owner": { "name": "Azmy Hanifa" },
+  "plugins": [
+    {
+      "name": "figma-feng-shui",
+      "source": "./",
+      "description": "Figma MCP work for Azmy and his team: interview first, a Figma spec before screens, header strips, codes and captions on canvas, 2-3 options, 8/10 visual bar."
+    }
+  ]
+}
