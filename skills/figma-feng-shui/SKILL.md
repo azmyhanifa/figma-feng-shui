@@ -81,11 +81,16 @@ Load figma:figma-use before any use_figma call, figma:figma-generate-design for 
 
 - Short: what changed, where, and anything he needs to decide. For checks: verdict first, then at most 5 one-line bullets.
 - Refer to things by code ("F11 now starts from Shipped"). No recap of steps.
+- The chat report is the only summary of a round. Don't publish a review page, a doc or any other summary artifact unless he asks for it.
 
-## 9. Review on the go
+## 9. Review page (only on request)
 
-- Only when he asks for one, or says he's on the go or away from his desk, publish a swipeable review page so he can check the round on his phone and reply with codes. Otherwise skip it: he reviews in Figma, and the page costs time and tokens.
-- One review page per Figma page. Each round republishes the same artifact. Never start a new one for the same page.
+- The review page is a swipeable page he can open on his phone to check a round and reply with codes.
+- Off by default. A round ends with the Figma work and the chat report. He reviews in Figma, and the page costs time and tokens.
+- Publish one only when he asks for it in plain words, like "review page" or "send it to my phone". Being away, at lunch or on the go is not an ask. A page from an earlier round is not an ask either.
+- One ask covers one round. Later rounds get a page only if he asks again or tells you to keep it going.
+- The rest of this section applies only once he has asked.
+- One review page per Figma page. If the page already has one, republish it. Never start a new one for the same page.
 - Slide 1 is Read me: what changed, what he needs to decide, your pick and why, and a link to the Figma page.
 - Then one slide per frame, in canvas order. Show the screen as large as the phone allows, then the code ("F1 · A2"), the frame label and the caption sentence.
 - The page has a group picker on top, previous and next buttons, a count, arrow keys and #id deep links.
@@ -97,7 +102,7 @@ Load figma:figma-use before any use_figma call, figma:figma-generate-design for 
 - Build from the latest review page: read_file on its slug for index.html, swap the slides array and the Read me, then publish_files with index.html and img/*.webp.
 - The page uses the foundations: background-default under raised white, Indigo text and a Plum focus ring. Tall screens scroll inside the phone frame, and deep links jump with behavior 'instant'.
 - The latest review page is "Connection errors review" (d0cbc3d5-f5cf-4f8e-a143-607ba1b9e959).
-- Feedback comes as comments on the page or as codes in chat. Read the page's comments with read_comments before the next round.
+- Feedback comes as comments on the page or as codes in chat. If this Figma page has a review page, read its comments with read_comments before the next round.
 
 ## Personal (Azmy only, drop for team use)
 
