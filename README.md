@@ -2,27 +2,29 @@
 
 Arrange the canvas so anyone gets it at a glance.
 
-An agent skill for designing in Figma through the Figma MCP. It specs new or unclear work before building, then lays out the canvas the same way every time, so anyone opening the file can follow it. It only arranges the work it makes. Your existing pages stay as they are.
+An agent skill for designing in Figma through the Figma MCP. Your agent specs new or unclear work before building, then lays out the canvas the same way every time, so anyone opening the file can follow it. It arranges the work it makes and leaves your existing pages as they are.
 
 I built it in Claude and use it there. It follows the open Agent Skills format, so Codex, Cursor and other agents that support skills can load it too.
 
 ## Why I made it
 
-AI makes screens cheap. Reading them isn't. We design to cut the customer's cognitive load, so I wanted to cut the designer's too. The thinking happens in chat and in a short spec, and the canvas only shows what someone needs to look at.
+AI makes screens cheap. Reading them isn't. We design to cut the customer's cognitive load, so I wanted to cut the designer's too.
+
+It started as the way my team and I organize our Figma work. Now the agent works things out with you in chat and in a short spec, and the canvas only shows what someone needs to look at.
 
 ## What it does
 
 - **Looks first** - Screenshots the page, then asks one short round of questions: scope, layout or visual, app or web, English or Arabic.
-- **Specs when it matters** - New, large or unclear work gets a Figma spec to review before anything is built. Clear asks get built first, then a tidy spec.
-- **Builds from your file** - Your real screens, components and tokens, on a new page next to your originals. Anything shared becomes one local component.
-- **Same layout every time** - Header strips drawn from code, one flow per row read left to right, fixed spacing, each round stacked under the last.
-- **Captions only** - One two-line caption per screen. No annotations or text blocks on the canvas.
+- **Specs when it matters** - Writes a Figma spec for new, large or unclear work and waits for your go. Builds clear asks first and leaves a tidy spec after.
+- **Builds from your file** - Uses your real screens, components and tokens, on a new page next to your originals. Makes anything shared a local component, so one edit updates every screen.
+- **Same layout every time** - Draws header strips from code and keeps one flow per row, read left to right, with each round stacked under the last.
+- **Captions only** - Gives each screen one two-line caption and keeps annotations and text blocks off the canvas.
 - **Codes everywhere** - F1 means the same thing in chat, in the spec and on the canvas, so you can reply with codes.
 - **2-3 options** - Each one a different approach, plus the one it would pick and why.
-- **8/10 visual bar** - No invented colors or type sizes, contrast checked in code, and a screenshot review of every changed screen before it says done.
-- **Phone review page** - A swipeable page of the round, only when you ask for one.
+- **8/10 visual bar** - Sticks to your file's colors and type sizes and checks contrast in code. Fixes anything below an 8/10 before you see it.
+- **Phone review page** - Makes a swipeable page of the round for your phone, only when you ask.
 
-The full method lives in [`skills/figma-feng-shui/SKILL.md`](skills/figma-feng-shui/SKILL.md).
+The full method is in [`skills/figma-feng-shui/SKILL.md`](skills/figma-feng-shui/SKILL.md).
 
 ## Install
 
@@ -57,7 +59,7 @@ npx skills add azmyhanifa/figma-feng-shui
 
 ## Feedback
 
-Found something off or have an idea? Open an issue.
+If something's off or you have an idea, open an issue.
 
 ## License
 
