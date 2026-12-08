@@ -1,6 +1,7 @@
 {
   "name": "figma-feng-shui",
-  "description": "Figma MCP work for Azmy and his team: interview first, a Figma spec before screens, header strips, codes and captions on canvas, 2-3 options, 8/10 visual bar.",
-  "version": "1.1.0",
-  "author": { "name": "Azmy Hanifa" }
+  "description": "A working method for the Figma MCP: look first, spec new or unclear work, header strips, codes and captions on canvas, 2-3 options, 8/10 visual bar.",
+  "author": { "name": "Azmy Hanifa" },
+  "repository": "https://github.com/azmyhanifa/figma-feng-shui",
+  "license": "MIT"
 }
