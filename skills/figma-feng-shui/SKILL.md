@@ -1,6 +1,7 @@
 ---
 name: "figma-feng-shui"
-description: "Use for any Figma MCP work for Azmy and his team: interview first, a Figma spec before screens, header strips, codes and captions on canvas, 2-3 options, 8/10 visual bar, phone review page only on request."
+description: "Use for any Figma MCP work, like building screens, flows or options in a Figma file. Look first, spec new or unclear work before building, header strips, codes and captions on canvas, 2-3 options, an 8/10 visual bar, phone review page only on request."
+license: MIT
 ---
 
 # Figma Feng Shui
@@ -9,41 +10,45 @@ Arrange the canvas so anyone gets it at a glance.
 
 AI makes screens cheap. Reading them isn't. We design to cut the customer's cognitive load, so cut the designer's too. The thinking happens in chat and in a short spec. The canvas only shows what someone needs to look at, organized the same way every time.
 
-Load figma:figma-use before any use_figma call, figma:figma-generate-design for visible changes and figma:figma-spec for specs.
+"The person" below means whoever you're designing with.
+
+Load Figma's skills before you touch the file: figma-use before any use_figma call, figma-generate-design for visible changes and figma-spec for specs. Use the copies from your agent's Figma plugin, or the ones the Figma MCP server serves as resources.
 
 ## 1. Look, then ask
 
 - Screenshot the linked page or node and read its structure before asking anything.
-- Then ask one short round of questions, only about what the file can't tell you. Use AskUserQuestion with options when it's available.
+- Then ask one short round of questions, only about what the file can't tell you. Use your agent's question tool with options when it has one.
 - Usual questions: which cases or states are in scope, the mode (layout or visual, see Options), surface and language (app or web, English, Arabic, RTL), and how strictly to follow the design system for this task.
 
-## 2. Spec before screens
+## 2. The spec
 
-- For a new feature, write a Figma spec first: levels, states and flows with codes. Reading the spec is the point, so keep it worth reading.
-- Then build the screens in the same round, unless a fact, date or scope question is still open. If one is, wait for his go. Design questions become options instead.
-- Key bullets, short sentences, no tangents. Written as him talking to his team.
+- New feature from scratch, a large initiative, or anything unclear: write a Figma spec first, with levels, states and flows coded. Ask the person to review it, and wait for their go before building, so you build off the right spec.
+- Clear ask: build first, then leave a tidy spec that matches what you built. If the feature already has a spec, update it instead.
+- The spec holds the logic: levels, states, flows and open questions. No overview or what-changed sections. The file, page and strip names already say what it is.
+- Put a header strip above the spec with the feature name, like "Spec - Cancel order".
+- Reading the spec is the point, so keep it worth reading. Key bullets, short sentences, no tangents. Written as the person talking to their team.
 - One block per state. Each flow is its own coded H2, like "F1 - Cancel order", with numbered steps.
 - Lists over tables. A grid of states by flows reads as a maze, so list the flows under each state, even when they repeat.
-- When a doc gets long, split it by the question each reader brings: Overview, States, Flows, Open Questions.
-- No em dashes. Use the azmys-writing-style skill for spec copy.
+- When a spec gets long, split it by the question each reader brings: States, Flows, Open Questions.
+- No em dashes. If the person has a writing-style skill, use it for spec copy.
 
 ## 3. Where work goes
 
-- Never edit the originals. New work goes on a new page called "💻 Designs : <topic>" next to them.
+- Never edit the originals. New work goes on a new page next to them. Follow the file's page naming if it has one. If not, call it "💻 Designs : <topic>".
 - Build from the file: clone real screens and use its components, text styles and tokens.
 - Strip dev annotations from cloned screens (Figma annotations, measurements, redlines, note layers). They come back at dev prep.
 - When several screens share a new element (a banner, a sheet, a tile), build it once as a local component with text and toggle properties in a Kit section, then place instances. One change updates every screen.
-- Respect the file template: Cover, How To Use This File, Goal & Research, Dev Handoff & Flow, Designs, Prototype, Components, Visual Design Testing, Sandbox for messy ideas, Archive for dropped work.
+- Respect the file's template. A common one: Cover, How To Use This File, Goal & Research, Dev Handoff & Flow, Designs, Prototype, Components, Visual Design Testing, Sandbox for messy ideas, Archive for dropped work.
 - Keep big areas (flows, kit, copy) in separate sections far apart, so each one copies as a block.
 
 ## 4. Canvas structure
 
 - Organize with header strips built on the fly with headerStrip() from the Header Strip spec below. No library component needed. Each strip is wrapped in a group named "Header Strip / <Size> / <Title>" so it stays put. Never draw strips any other way or change the spec values.
 - Big strip for a level or major part, like "Level 1 - Open Need Help". Small strip for a sub-group, like "Other cases". Extra Small strip for each flow or option group, like "F1 - Cancel order".
-- No status badge and no sub strip unless he asks for a status or extra context.
+- No status badge and no sub strip unless the person asks for a status or extra context.
 - One story per row, read left to right. A flow row starts with the screen the customer comes from, with the tapped element marked in red, then each step.
 - When the same options apply to many states, lay them out as a grid: one row per option and one column per state, so each column compares the options.
-- Rounds: each round on a page gets a Big strip, like "Round 2 - Sheet and full screen", above its content. Rounds stack top to bottom with 1000 between them, and the newest goes at the bottom. Earlier rounds stay as they were. The spec gets a Round N section at the top with what changed and why.
+- Rounds: each round on a page gets a Big strip that names it, like "Round 2 - Sheet and full screen", above its content. Rounds stack top to bottom with 1000 between them, and the newest goes at the bottom. Earlier rounds stay as they were.
 - The happy path lives in the main rows. Edge cases go in an "Other cases" group under the same code. Dropped ideas move to a "Cut" group or the Archive page, so the live rows only show what's in play.
 - Every flow or option gets a short code and a plain name: flows F1, F2; options A1, A2, B1 by letter group; levels "Level N - plain name". Frame names carry the context ("F1 - Cancel order - 2 Reason"). The same code means the same thing in chat, spec and canvas.
 - The only text on the canvas: strip titles, frame names and one caption per frame. No labels above frames, no annotations, no text stacked on text, no explanation blocks. Turn annotations into captions. Explanations go in chat.
@@ -54,12 +59,12 @@ Load figma:figma-use before any use_figma call, figma:figma-generate-design for 
 ## 5. Options
 
 - Ask the mode first. Layout mode explores structure and patterns. Visual mode goes deep on visual detail and polish. If it's unclear or mixed, do a mix.
-- Default to 2-3 options that differ in approach, not in color or wording. More is harder to take in, for him and for the team.
+- Default to 2-3 options that differ in approach, not in color or wording. More is harder to take in, for the person and for their team.
 - In visual mode, push quality to the maximum on fewer options.
-- Go broad only when he asks for breadth. Then group by letter, code every option, and keep each group small.
+- Go broad only when the person asks for breadth. Then group by letter, code every option, and keep each group small.
 - Component-level options go in as variants of the component set. Screen-level options go in as coded frames in one row.
 - Say which one you'd pick and why, in chat.
-- Once he picks, move the rest to Cut.
+- Once they pick, move the rest to Cut.
 - When copy matters, also give the copy options as text in chat.
 
 ## 6. Visual bar: 8/10
@@ -69,8 +74,9 @@ Load figma:figma-use before any use_figma call, figma:figma-generate-design for 
 - Check contrast in code: text 4.5:1, icons and other non-text 3:1.
 - Size icons to the text: 16px next to 12-14px text, 20px next to 16px text. Scale icons with rescale(), not resize(), so strokes scale too.
 - Spacing comes from the component's auto-layout gap, not padding hacks on nested instances.
+- Two actions at most on a screen or sheet: a primary and one secondary. Never a third stacked button.
 - No tinted cards with grey borders. Don't stack a banner on a card; make the status part of the card's header.
-- Screenshot it and judge it honestly before showing him. If it's below the bar, fix it first.
+- Screenshot it and judge it honestly before showing anyone. If it's below the bar, fix it first.
 
 ## 7. Check before saying done
 
@@ -79,43 +85,41 @@ Load figma:figma-use before any use_figma call, figma:figma-generate-design for 
 
 ## 8. Reporting in chat
 
-- Short: what changed, where, and anything he needs to decide. For checks: verdict first, then at most 5 one-line bullets.
+- Short: what changed, where, and anything the person needs to decide. For checks: verdict first, then at most 5 one-line bullets.
 - Refer to things by code ("F11 now starts from Shipped"). No recap of steps.
-- The chat report is the only summary of a round. Don't publish a review page, a doc or any other summary artifact unless he asks for it.
+- The chat report is the only summary of a round. Don't publish a review page, a doc or any other summary unless the person asks for it.
 
 ## 9. Review page (only on request)
 
-- The review page is a swipeable page he can open on his phone to check a round and reply with codes.
-- Off by default. A round ends with the Figma work and the chat report. He reviews in Figma, and the page costs time and tokens.
-- Publish one only when he asks for it in plain words, like "review page" or "send it to my phone". Being away, at lunch or on the go is not an ask. A page from an earlier round is not an ask either.
-- One ask covers one round. Later rounds get a page only if he asks again or tells you to keep it going.
-- The rest of this section applies only once he has asked.
+- The review page is a swipeable page the person can open on their phone to check a round and reply with codes.
+- Off by default. A round ends with the Figma work and the chat report. Review happens in Figma, and the page costs time and tokens.
+- Make one only when the person asks for it in plain words, like "review page" or "send it to my phone". Being away, at lunch or on the go is not an ask. A page from an earlier round is not an ask either.
+- One ask covers one round. Later rounds get a page only if they ask again or say to keep it going.
+- The rest of this section applies only once they have asked.
+- Publish it wherever your agent can host a web page, like a Claude artifact. If it can't, hand over one HTML file with its images.
 - One review page per Figma page. If the page already has one, republish it. Never start a new one for the same page.
-- Slide 1 is Read me: what changed, what he needs to decide, your pick and why, and a link to the Figma page.
+- Slide 1 is Read me: what changed, what the person needs to decide, your pick and why, and a link to the Figma page.
 - Then one slide per frame, in canvas order. Show the screen as large as the phone allows, then the code ("F1 · A2"), the frame label and the caption sentence.
 - The page has a group picker on top, previous and next buttons, a count, arrow keys and #id deep links.
-- Capture with export sheets. It keeps the images out of the chat, which saves context.
-  - In one use_figma call, clone up to six frames into a temporary frame far below the sections, rescale each clone 1.5x, and lay them in a row 20 apart. Return each clone's x, width and height.
-  - Call get_screenshot on each sheet with contentsOnly and a maxDimension above the sheet's width. It renders at 1x, which is 1.5x of the frames. Download each URL with curl into its own folder.
-  - Crop each clone with PIL and save it as WebP at quality 86. Check the crops on one small contact sheet, then delete the temporary sheets.
-  - Glass sheets, like the 🍽 Card Main Modal, break when a clone is rescaled. Capture those frames with node.screenshot({scale:1.5}) on the original instead, five per call, and convert the saved PNGs.
-- Build from the latest review page: read_file on its slug for index.html, swap the slides array and the Read me, then publish_files with index.html and img/*.webp.
-- The page uses the foundations: background-default under raised white, Indigo text and a Plum focus ring. Tall screens scroll inside the phone frame, and deep links jump with behavior 'instant'.
-- The latest review page is "Connection errors review" (d0cbc3d5-f5cf-4f8e-a143-607ba1b9e959).
-- Feedback comes as comments on the page or as codes in chat. If this Figma page has a review page, read its comments with read_comments before the next round.
+- Capture with node.screenshot({scale:1.5}) inside use_figma, not with get_screenshot links. Some sandboxes block figma.com image links, so they can't be downloaded.
+  - One frame at a time. Pairs of dark screens are too large and don't come back. Full screens at 2x don't come back either.
+  - Only five images come back per use_figma call, so capture five frames per call.
+  - Match each image to its frame by the order they came back. In Claude, they save under /tmp/claude-tool-results/<session>/. Save each as WebP at quality 86.
+  - For an HTML mock that needs a screen at 2x with no status bar, clone it into a temporary 375 by 406 clipping frame, hide the status bar instance, and capture the top half and the bottom half in separate calls. Delete the temp frame in a later call.
+- Build from the last review page when there is one: swap the slides and the Read me, then republish with the new images.
+- Feedback comes as comments on the page or as codes in chat. If this Figma page has a review page and your tools can read its comments, read them before the next round.
 
-## Personal (Azmy only, drop for team use)
+## 10. Working with the person
 
-- Plain, short sentences. No em dashes. Single-level bullets.
-- He steers by reacting. When he narrows a direction, drop the unwanted part completely.
-- While he's still thinking a problem through, give the reasoning or numbers in chat first and don't touch Figma yet.
+- Plain, short sentences and single-level bullets in chat.
+- People steer by reacting. When they narrow a direction, drop the unwanted part completely.
+- While they're still thinking a problem through, give the reasoning or numbers in chat first and don't touch Figma yet.
 - Have it rather than need it: cover every state and case, then cut together. This is about coverage, not more options.
-- He's blunt about quality. Take the score at face value and raise the bar instead of defending the work.
-- Two actions at most on a screen or sheet: a primary and one secondary. Never a third stacked button.
+- When they score or critique the work, take it at face value and raise the bar instead of defending it.
 
 ## Header Strip spec
 
-Mirrors the Header Strip component set in Helper Components (node 329:369). Paste headerStrip() into any use_figma call that needs strips.
+Paste headerStrip() into any use_figma call that needs strips.
 
 - Sizes: Big for levels, Small for sub-groups, Extra Small for flows and option groups.
 - Statuses and colors: In Progress #FE6F22, Completed #50B848, Review Pending #FED130, Ready For Dev #9013FE, Paused #A7A7AC. No status: #242428 line, no badge.
@@ -185,12 +189,12 @@ async function headerStrip(parent, o) {
 
 ## Figma MCP notes
 
-- Load fonts from existing text with Promise.allSettled. Nunito Sans styles: Regular, SemiBold, Bold. Inter uses "Semi Bold".
+- Load fonts from existing text with Promise.allSettled. Style names differ by family: Nunito Sans uses "SemiBold", Inter uses "Semi Bold".
+- Load each text node's own font before setting characters. Some variable fonts won't load, so set a static style of the same family first.
 - New auto-layout frames default to a white fill. Set fills = [] unless you want one.
 - Text inside a freshly cloned frame's instances can be unreachable in the same call. Edit it in the next call.
 - A failed script rolls back. Read the canvas again before retrying if unsure.
-- Load each text node's own font before setting characters. F37 Holborn VF doesn't load, so set fontName to F37 Holborn Bold first.
 - Create a spec with figma.spec.createOnCanvasAsync({title, content}) and change it with figma.spec.editContent.
-- Code can't add an embedded canvas to a spec. Use a markdown list or table, or ask him to paste the frame in.
+- Code can't add an embedded canvas to a spec. Use a markdown list or table, or ask the person to paste the frame in.
 - Layers can share names across types (a "Body" frame and a "Body" text). Filter by type.
 - Editing many instances can rebuild nested ones and invalidate ids. Re-fetch each node by id inside the loop.
