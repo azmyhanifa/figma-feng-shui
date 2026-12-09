@@ -53,7 +53,7 @@ Load Figma's skills before you touch the file: figma-use before any use_figma ca
 - Every flow or option gets a short code and a plain name: flows F1, F2; options A1, A2, B1 by letter group; levels "Level N - plain name". Frame names carry the context ("F1 - Cancel order - 2 Reason"). The same code means the same thing in chat, spec and canvas.
 - The only text on the canvas: strip titles, frame names and one caption per frame. No labels above frames, no annotations, no text stacked on text, no explanation blocks. Turn annotations into captions. Explanations go in chat.
 - Caption: build it as a group of its two text layers, never a frame or auto-layout frame, so no frame name label shows on the canvas. 24px under the frame, as wide as the frame. Line 1 is a bold label, line 2 is one short sentence. "1 Gives a reason / One tap and optional, so it never blocks a cancel." Start screens: "Starts here - Placed / They tap Cancel order, marked in red." Match the file's caption style. If it has none: Inter Medium 18 label, Inter Regular 16 sentence, light grey on the dark section.
-- Spacing: 100 from a strip to its content, 200 between rows and before the next strip, 100 between screens, 24 from screen to caption. Align everything to the strip's left edge.
+- Spacing: 100 from a strip to what sits under it, content or a smaller strip. 1000 before the next Big or Small strip, so sections stand apart. 400 between Extra Small groups that sit side by side. 200 between rows inside a section, 100 between screens, 24 from screen to caption. Align everything to the strip's left edge.
 - Handing work to a designer to rebuild: keep strips and captions, empty the device frames and set them to 30% opacity.
 
 ## 5. Options
